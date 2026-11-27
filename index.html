@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>UP Contact</title>
+<meta name="description" content="Sites com mensalidade para clínicas, consultórios, restaurantes e cafés. Domínio no nome do cliente, segurança inclusa e entrega em até 3 dias.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232346d8'/%3E%3Cpath d='M9 9v8a7 7 0 0 0 14 0V9' fill='none' stroke='white' stroke-width='3.2' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Schibsted+Grotesk:wght@700;800&display=swap">
+<style>
+:root{
+  /* Layout: uma coluna estreita, marca no topo, dois exemplos lado a lado, contato no rodapé */
+  --bg:#f2f4f7;--surface:#fff;--ink:#0f1726;--ink-2:#465166;--line:#e2e6ee;--accent:#2346d8;--accent-ink:#fff;--wa:#11804a;
+  --f-display:"Schibsted Grotesk","Segoe UI",system-ui,sans-serif;--f-texto:"Geist","Segoe UI",system-ui,sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){:root{--bg:#0b0f17;--surface:#121826;--ink:#e9edf5;--ink-2:#a6afc2;--line:#222a3b;--accent:#8fa3ff;--accent-ink:#0b0f17;--wa:#3fd08a;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-texto);font-size:16px;line-height:1.6}
+main{max-width:880px;margin:0 auto;padding:56px max(20px,env(safe-area-inset-right,0px)) 48px max(20px,env(safe-area-inset-left,0px));display:flex;flex-direction:column;gap:36px}
+.marca{display:flex;align-items:center;gap:12px;font-family:var(--f-display);font-weight:800;font-size:20px}
+.selo{width:40px;height:40px;border-radius:10px;background:var(--accent);color:var(--accent-ink);display:grid;place-items:center;font-size:15px}
+h1{font-family:var(--f-display);font-weight:800;font-size:clamp(34px,6vw,58px);line-height:1.02;letter-spacing:-.035em;margin:0;text-wrap:balance;max-width:16ch}
+.sub{color:var(--ink-2);font-size:18px;max-width:58ch;margin:0}
+ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px 18px;color:var(--ink-2);font-size:15px}
+ul li::before{content:"✓";color:var(--wa);font-weight:600;margin-right:6px}
+.exemplos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.exemplo{display:flex;flex-direction:column;gap:6px;padding:22px;border-radius:16px;background:var(--surface);border:1px solid var(--line);color:inherit;text-decoration:none;transition:border-color .15s,transform .15s}
+.exemplo:hover{border-color:var(--accent);transform:translateY(-2px)}
+.exemplo span{font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2)}
+.exemplo strong{font-family:var(--f-display);font-size:22px;font-weight:700}
+.exemplo em{font-style:normal;color:var(--accent);font-weight:600}
+footer{border-top:1px solid var(--line);padding-top:20px;color:var(--ink-2);font-size:15px}
+footer a{color:var(--wa);font-weight:600}
+a:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:8px}
+@media (max-width:640px){.exemplos{grid-template-columns:minmax(0,1fr)}main{padding-top:36px}}
+@media (prefers-reduced-motion: reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+  <div class="marca"><span class="selo" aria-hidden="true">UP</span>UP Contact</div>
+  <div>
+    <h1>Sites com mensalidade para clínicas e restaurantes.</h1>
+  </div>
+  <p class="sub">Criamos e mantemos o site do seu negócio: domínio registrado no seu nome, segurança inclusa, alterações na mensalidade e site pronto em até 3 dias.</p>
+  <ul>
+    <li>Domínio no nome do cliente</li>
+    <li>HTTPS, backup e atualizações</li>
+    <li>Botão de WhatsApp e mapa</li>
+    <li>Cancelamento livre</li>
+  </ul>
+  <div class="exemplos">
+    <a class="exemplo" href="clinica/"><span>Exemplo</span><strong>Clínicas e consultórios</strong><em>Ver o site →</em></a>
+    <a class="exemplo" href="restaurante/"><span>Exemplo</span><strong>Restaurantes, cafés e delivery</strong><em>Ver o site →</em></a>
+  </div>
+  <footer>Fale com Wendel Gonzaga, CEO: <a href="https://wa.me/5571993583101" target="_blank" rel="noopener noreferrer">WhatsApp +55 (71) 99358-3101</a></footer>
+</main>
+</body>
+</html>

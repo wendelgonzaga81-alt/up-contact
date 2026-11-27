@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Demo Restaurante e Café</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Work+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* Layout: faixa demo, cabeçalho, hero escuro com destaque do dia, cardápio em abas, reserva + localização lado a lado, chat simulado */
+  --ink:#1b2a22;
+  --ink-soft:#56665c;
+  --bg:#f3f5f0;
+  --surface:#ffffff;
+  --forest:#1f3b2d;
+  --mustard:#e2a93b;
+  --line:#dde3da;
+  --wa:#1f9d55;
+  --display:"Bricolage Grotesque", "Arial Black", Helvetica, sans-serif;
+  --body:"Work Sans", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  color-scheme: light;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}*{transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.6}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--mustard);outline-offset:2px}
+h1,h2,h3{font-family:var(--display);font-weight:800;line-height:1.05;text-wrap:balance;margin:0;letter-spacing:-.01em}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+
+.demo-bar{background:#0f1f17;color:#e6efe9;font-size:14px}
+.demo-bar .wrap{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding-top:10px;padding-bottom:10px}
+.demo-bar a{background:#25d366;color:#0b2a17;text-decoration:none;font-weight:700;padding:6px 14px;border-radius:999px;white-space:nowrap}
+
+header.site{background:var(--forest);color:#fff;position:sticky;top:0;z-index:5}
+header.site .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:14px;padding-bottom:14px;flex-wrap:wrap}
+.logo{font-family:var(--display);font-weight:800;font-size:22px;color:#fff;text-decoration:none;display:flex;gap:10px;align-items:center}
+nav ul{list-style:none;display:flex;gap:22px;margin:0;padding:0}
+nav a{color:#d6e2da;text-decoration:none;font-weight:500;font-size:15px}
+nav a:hover{color:var(--mustard)}
+.btn{display:inline-flex;align-items:center;gap:8px;border:0;cursor:pointer;font:inherit;font-weight:700;border-radius:10px;padding:12px 20px;text-decoration:none}
+.btn-wa{background:var(--wa);color:#fff}
+.btn-mustard{background:var(--mustard);color:#1b2a22}
+.btn-line{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.35)}
+
+.hero{background:var(--forest);color:#fff;padding:40px 0 56px}
+.hero .wrap{display:grid;grid-template-columns:1.15fr .85fr;gap:36px;align-items:center}
+.tag{display:inline-block;background:rgba(226,169,59,.18);color:var(--mustard);font-weight:700;font-size:13px;padding:5px 12px;border-radius:999px;margin-bottom:16px}
+.hero h1{font-size:clamp(38px,6vw,64px)}
+.hero p{color:#cfdcd3;font-size:18px;max-width:50ch;margin:18px 0 26px}
+.hero .ctas{display:flex;gap:12px;flex-wrap:wrap}
+.status{display:flex;gap:8px;align-items:center;margin-top:24px;color:#cfdcd3;font-size:15px}
+.status .dot{width:10px;height:10px;border-radius:50%;background:#4ade80}
+.today{background:#fff;color:var(--ink);border-radius:20px;overflow:hidden}
+.today .art{aspect-ratio:16/10;background:radial-gradient(circle at 30% 40%,#f6d48d 0 18%,transparent 19%),radial-gradient(circle at 62% 55%,#c96a3b 0 24%,transparent 25%),radial-gradient(circle at 50% 50%,#fff7e6 0 40%,#e9e2d0 41% 46%,#2b4a3a 47%)}
+.today .info{padding:16px 18px;display:flex;justify-content:space-between;gap:12px;align-items:flex-end}
+.today small{color:var(--ink-soft);display:block;font-weight:600;text-transform:uppercase;letter-spacing:.06em;font-size:12px}
+.today strong{font-size:18px}
+.price{font-family:var(--display);font-size:24px;font-variant-numeric:tabular-nums;white-space:nowrap}
+
+section{padding:56px 0}
+.sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:24px}
+.sec-head h2{font-size:clamp(30px,4vw,44px)}
+.sec-head p{color:var(--ink-soft);margin:6px 0 0}
+
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.tabs button{background:var(--surface);border:1.5px solid var(--line);color:var(--ink);border-radius:999px;padding:8px 16px;font:inherit;font-weight:600;cursor:pointer}
+.tabs button[aria-selected="true"]{background:var(--forest);border-color:var(--forest);color:#fff}
+.menu{display:grid;grid-template-columns:1fr 1fr;gap:0 36px;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:10px 24px}
+.item{display:flex;justify-content:space-between;gap:16px;padding:14px 0;border-bottom:1px dashed var(--line)}
+.item h3{font-family:var(--body);font-weight:700;font-size:16px;letter-spacing:0}
+.item p{margin:2px 0 0;color:var(--ink-soft);font-size:14px}
+.item .p{font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.badge{display:inline-block;margin-left:6px;font-size:11px;font-weight:700;background:#fdf1d8;color:#8a5a00;padding:2px 8px;border-radius:999px;vertical-align:middle}
+
+.delivery{background:var(--surface);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.ways{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.way{border:1px solid var(--line);border-radius:16px;padding:20px;background:var(--bg)}
+.way h3{font-size:22px;margin-bottom:6px}
+.way p{margin:0 0 14px;color:var(--ink-soft);font-size:15px}
+
+.split{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+form{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:22px;display:grid;gap:14px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+label{font-weight:600;font-size:14px;display:grid;gap:6px}
+input,select{font:inherit;padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);width:100%}
+.ok{display:none;background:#e7f6ec;color:#14532d;border-radius:10px;padding:12px 14px;font-weight:600}
+.ok.show{display:block}
+.map{border-radius:18px;overflow:hidden;border:1px solid var(--line);min-height:220px;background:#e6ebe3}
+.map svg{display:block;width:100%;height:100%}
+table{width:100%;border-collapse:collapse;font-size:15px;margin-top:14px}
+td{padding:9px 0;border-bottom:1px solid var(--line)}
+td:last-child{text-align:right;font-variant-numeric:tabular-nums;color:var(--ink-soft)}
+
+footer{background:#0f1f17;color:#c3d1c8;padding:34px 0;font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+footer strong{color:#fff}
+
+.fab{position:fixed;right:18px;bottom:18px;z-index:20;background:var(--wa);color:#fff;border:0;border-radius:999px;padding:14px 18px;font:inherit;font-weight:700;display:flex;gap:8px;align-items:center;cursor:pointer;box-shadow:0 10px 24px rgba(0,0,0,.2)}
+.chat{position:fixed;right:18px;bottom:84px;z-index:20;width:min(360px,calc(100vw - 36px));background:#efeae2;border-radius:16px;overflow:hidden;box-shadow:0 20px 50px rgba(0,0,0,.25);display:none;flex-direction:column;max-height:min(560px,calc(100vh - 120px))}
+.chat.open{display:flex}
+.chat-head{background:#075e54;color:#fff;padding:12px 14px;display:flex;justify-content:space-between;align-items:center}
+.chat-head small{display:block;opacity:.8;font-size:12px}
+.chat-head button{background:none;border:0;color:#fff;font-size:22px;cursor:pointer;line-height:1}
+.msgs{padding:14px;overflow-y:auto;display:flex;flex-direction:column;gap:8px;flex:1}
+.msg{max-width:85%;padding:8px 12px;border-radius:10px;font-size:14px;line-height:1.45;white-space:pre-line}
+.bot{background:#fff;align-self:flex-start;border-top-left-radius:2px}
+.me{background:#d9fdd3;align-self:flex-end;border-top-right-radius:2px}
+.quick{display:flex;flex-wrap:wrap;gap:6px;padding:10px 12px;background:#f7f5f1;border-top:1px solid #e2ddd4}
+.quick button{background:#fff;border:1px solid #cfe6dc;color:#075e54;border-radius:999px;padding:6px 12px;font:inherit;font-size:13px;font-weight:600;cursor:pointer}
+.chat-note{font-size:11px;color:#6b6b6b;text-align:center;padding:6px 10px 10px;background:#f7f5f1}
+
+@media (max-width:860px){
+  .hero .wrap,.split{grid-template-columns:1fr}
+  .menu{grid-template-columns:1fr}
+  .ways{grid-template-columns:1fr}
+  nav{display:none}
+  header.site .btn{display:none}
+}
+@media (max-width:480px){.row{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<div class="demo-bar">
+  <div class="wrap">
+    <span><strong>Site de demonstração</strong> criado pela UP Contact. O restaurante e os preços são fictícios.</span>
+    <a href="https://wa.me/5571993583101?text=Ol%C3%A1!%20Vi%20o%20site%20de%20demonstra%C3%A7%C3%A3o%20do%20restaurante%20e%20quero%20um%20site%20assim." target="_blank" rel="noopener">Quero um site assim</a>
+  </div>
+</div>
+
+<header class="site">
+  <div class="wrap">
+    <a class="logo" href="#inicio">
+      <svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="15" fill="#e2a93b"/><path d="M8 13h12v3a6 6 0 0 1-12 0zM20 14h2a2 2 0 0 1 0 4h-2" fill="none" stroke="#1f3b2d" stroke-width="2"/><path d="M11 7c0 2 2 2 2 4M15 7c0 2 2 2 2 4" stroke="#1f3b2d" stroke-width="1.6" fill="none"/></svg>
+      Maré Alta Café &amp; Cozinha
+    </a>
+    <nav aria-label="Seções"><ul>
+      <li><a href="#cardapio">Cardápio</a></li>
+      <li><a href="#pedir">Delivery</a></li>
+      <li><a href="#reserva">Reservas</a></li>
+      <li><a href="#local">Onde estamos</a></li>
+    </ul></nav>
+    <button class="btn btn-mustard" type="button" data-open-chat>Pedir agora</button>
+  </div>
+</header>
+
+<main id="inicio">
+  <section class="hero">
+    <div class="wrap">
+      <div>
+        <span class="tag">Café da manhã, almoço e delivery · Rio Vermelho</span>
+        <h1>Café fresco, comida caseira e entrega rápida.</h1>
+        <p>Cafés especiais, pratos do dia e doces feitos aqui. Peça pelo WhatsApp em poucos toques ou reserve sua mesa para o fim de semana.</p>
+        <div class="ctas">
+          <button class="btn btn-wa" type="button" data-open-chat>Pedir pelo WhatsApp</button>
+          <a class="btn btn-line" href="#cardapio">Ver cardápio</a>
+        </div>
+        <div class="status"><span class="dot"></span>Aberto agora · entrega em 30 a 45 min</div>
+      </div>
+      <div class="today">
+        <div class="art" role="img" aria-label="Ilustração do prato do dia"></div>
+        <div class="info">
+          <div><small>Prato do dia</small><strong>Moqueca de peixe com arroz e pirão</strong></div>
+          <span class="price">R$ 39,90</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="cardapio">
+    <div class="wrap">
+      <div class="sec-head">
+        <div><h2>Cardápio</h2><p>Preços atualizados pelo próprio restaurante, a qualquer momento.</p></div>
+      </div>
+      <div class="tabs" role="tablist" aria-label="Categorias do cardápio">
+        <button type="button" role="tab" aria-selected="true" data-tab="cafes">Cafés</button>
+        <button type="button" role="tab" aria-selected="false" data-tab="lanches">Lanches</button>
+        <button type="button" role="tab" aria-selected="false" data-tab="pratos">Pratos</button>
+        <button type="button" role="tab" aria-selected="false" data-tab="doces">Doces</button>
+      </div>
+      <div class="menu" id="menu" role="tabpanel"></div>
+    </div>
+  </section>
+
+  <section class="delivery" id="pedir">
+    <div class="wrap">
+      <div class="sec-head"><div><h2>Peça do seu jeito</h2><p>Pedido direto com o restaurante, sem intermediário.</p></div></div>
+      <div class="ways">
+        <div class="way"><h3>WhatsApp</h3><p>O atendimento automático monta o pedido, calcula a taxa de entrega e confirma na hora.</p><button class="btn btn-wa" type="button" data-open-chat>Fazer pedido</button></div>
+        <div class="way"><h3>Retirada</h3><p>Peça pelo WhatsApp e retire no balcão em 20 minutos, sem fila.</p><button class="btn btn-mustard" type="button" data-open-chat>Pedir para retirar</button></div>
+        <div class="way"><h3>Apps de entrega</h3><p>Também estamos nos principais apps de delivery da cidade. O link de cada app entra aqui.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="reserva">
+    <div class="wrap split">
+      <div>
+        <div class="sec-head"><div><h2>Reserve sua mesa</h2><p>Recomendado para sábado e domingo de manhã.</p></div></div>
+        <form id="res-form">
+          <label for="r-nome">Nome<input id="r-nome" name="nome" required placeholder="Seu nome"></label>
+          <div class="row">
+            <label for="r-data">Data<input id="r-data" name="data" type="date" required></label>
+            <label for="r-hora">Horário<select id="r-hora" name="hora"><option>8h00</option><option>9h30</option><option>11h00</option><option>12h30</option></select></label>
+          </div>
+          <label for="r-pessoas">Pessoas<select id="r-pessoas" name="pessoas"><option>2</option><option>3</option><option>4</option><option>5</option><option>6 ou mais</option></select></label>
+          <button class="btn btn-wa" type="submit">Confirmar reserva</button>
+          <div class="ok" id="res-ok" role="status"></div>
+        </form>
+      </div>
+      <div id="local">
+        <div class="sec-head"><div><h2>Onde estamos</h2></div></div>
+        <div class="map" role="img" aria-label="Mapa ilustrativo com a localização do restaurante">
+          <svg viewBox="0 0 480 260" preserveAspectRatio="xMidYMid slice">
+            <rect width="480" height="260" fill="#e6ebe3"/>
+            <path d="M0 260 C120 200 220 230 480 170 L480 260 Z" fill="#b9d7e6"/>
+            <path d="M0 120 L480 90" stroke="#fff" stroke-width="18"/>
+            <path d="M170 0 L210 260" stroke="#fff" stroke-width="14"/>
+            <rect x="40" y="20" width="90" height="60" rx="6" fill="#d7ded3"/>
+            <rect x="260" y="20" width="110" height="50" rx="6" fill="#d7ded3"/>
+            <g transform="translate(250 130)"><path d="M0 -38c-14 0-24 10-24 24 0 18 24 40 24 40s24-22 24-40c0-14-10-24-24-24z" fill="#1f3b2d"/><circle cy="-14" r="8" fill="#e2a93b"/></g>
+          </svg>
+        </div>
+        <table aria-label="Horário de funcionamento">
+          <tr><td>Terça a sexta</td><td>7h às 16h</td></tr>
+          <tr><td>Sábado e domingo</td><td>7h30 às 17h</td></tr>
+          <tr><td>Segunda</td><td>Fechado</td></tr>
+        </table>
+        <p style="margin:12px 0 0">Rua Exemplo, 250 · Rio Vermelho, Salvador/BA</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div><strong>Maré Alta Café &amp; Cozinha</strong> (fictício)<br>Cardápio e preços meramente ilustrativos.</div>
+    <div>Site de demonstração por <strong>UP Contact</strong><br>WhatsApp +55 (71) 99358-3101</div>
+  </div>
+</footer>
+
+<button class="fab" type="button" data-open-chat aria-controls="chat" aria-expanded="false">
+  <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z"/></svg>
+  Fazer pedido
+</button>
+
+<div class="chat" id="chat" role="dialog" aria-label="Simulação do atendimento automático no WhatsApp">
+  <div class="chat-head">
+    <div><strong>Maré Alta Café &amp; Cozinha</strong><small>Atendimento automático · online</small></div>
+    <button type="button" id="chat-close" aria-label="Fechar conversa">×</button>
+  </div>
+  <div class="msgs" id="msgs" aria-live="polite"></div>
+  <div class="quick" id="quick"></div>
+  <div class="chat-note">Simulação do agente de IA no WhatsApp, serviço adicional da UP Contact.</div>
+</div>
+
+<script>
+(function(){
+  var data={
+    cafes:[['Espresso','Grãos especiais da Chapada Diamantina','R$ 7,00',1],['Cappuccino','Leite vaporizado e canela','R$ 12,00'],['Coado V60','Método filtrado, 250 ml','R$ 11,00'],['Café gelado','Cold brew com leite e baunilha','R$ 14,00'],['Chocolate quente','Cacau baiano 50%','R$ 13,00'],['Chá da casa','Capim-santo e gengibre','R$ 8,00']],
+    lanches:[['Pão na chapa','Pão francês com manteiga','R$ 6,00'],['Tapioca de queijo coalho','Com coco ralado','R$ 14,00',1],['Misto quente','Pão de forma artesanal','R$ 15,00'],['Croissant de frango','Frango desfiado e requeijão','R$ 18,00'],['Cuscuz completo','Com ovo, queijo e carne de sol','R$ 22,00'],['Sanduíche natural','Peito de peru, ricota e salada','R$ 19,00']],
+    pratos:[['Moqueca de peixe','Com arroz e pirão','R$ 39,90',1],['Frango grelhado','Arroz, feijão e salada','R$ 29,90'],['Escondidinho de carne de sol','Purê de aipim gratinado','R$ 34,90'],['Bobó de camarão','Com arroz branco','R$ 44,90'],['Salada da casa','Folhas, manga e castanha','R$ 26,90'],['Prato kids','Arroz, feijão, frango e batata','R$ 22,90']],
+    doces:[['Bolo de aipim','Fatia','R$ 9,00',1],['Cocada cremosa','Pote 150 g','R$ 10,00'],['Brownie','Com sorvete +R$ 6','R$ 12,00'],['Torta de limão','Fatia','R$ 13,00'],['Pudim de leite','Fatia','R$ 11,00'],['Cookie','Chocolate meio amargo','R$ 8,00']]
+  };
+  var menu=document.getElementById('menu');
+  function render(k){menu.innerHTML='';data[k].forEach(function(i){var d=document.createElement('div');d.className='item';var l=document.createElement('div');var h=document.createElement('h3');h.textContent=i[0];if(i[3]){var b=document.createElement('span');b.className='badge';b.textContent='Mais pedido';h.appendChild(b);}var p=document.createElement('p');p.textContent=i[1];l.appendChild(h);l.appendChild(p);var pr=document.createElement('span');pr.className='p';pr.textContent=i[2];d.appendChild(l);d.appendChild(pr);menu.appendChild(d);});}
+  document.querySelectorAll('[data-tab]').forEach(function(b){b.addEventListener('click',function(){document.querySelectorAll('[data-tab]').forEach(function(x){x.setAttribute('aria-selected','false');});b.setAttribute('aria-selected','true');render(b.getAttribute('data-tab'));});});
+  render('cafes');
+
+  var dt=document.getElementById('r-data');var t=new Date();t.setDate(t.getDate()+1);dt.value=t.toISOString().slice(0,10);
+  document.getElementById('res-form').addEventListener('submit',function(e){e.preventDefault();var n=document.getElementById('r-nome').value.trim()||'Cliente';var ok=document.getElementById('res-ok');var dd=dt.value.split('-');ok.textContent='Reserva de exemplo registrada: '+n+', '+dd[2]+'/'+dd[1]+' às '+document.getElementById('r-hora').value+', '+document.getElementById('r-pessoas').value+' pessoas. No site real, a confirmação chega pelo WhatsApp.';ok.classList.add('show');});
+
+  var chat=document.getElementById('chat'),msgs=document.getElementById('msgs'),quick=document.getElementById('quick'),fab=document.querySelector('.fab');
+  var flows={
+    'Fazer pedido':{a:'Perfeito! O que vai ser hoje?',next:['Moqueca de peixe','Tapioca de queijo coalho','Cappuccino']},
+    'Moqueca de peixe':{a:'1x Moqueca de peixe: R$ 39,90.\nEntrega ou retirada?',next:['Entrega','Retirada']},
+    'Tapioca de queijo coalho':{a:'1x Tapioca de queijo coalho: R$ 14,00.\nEntrega ou retirada?',next:['Entrega','Retirada']},
+    'Cappuccino':{a:'1x Cappuccino: R$ 12,00.\nEntrega ou retirada?',next:['Entrega','Retirada']},
+    'Entrega':{a:'Taxa de entrega no Rio Vermelho: R$ 5,00.\nPrevisão: 30 a 45 min. Pagamento por Pix ou na entrega. Pedido confirmado!',next:['Horários','Cardápio do dia']},
+    'Retirada':{a:'Pedido confirmado! Fica pronto em 20 minutos no balcão. Pagamento por Pix ou na retirada.',next:['Horários','Cardápio do dia']},
+    'Cardápio do dia':{a:'Hoje temos:\n• Moqueca de peixe, R$ 39,90\n• Escondidinho de carne de sol, R$ 34,90\n• Bolo de aipim, R$ 9,00',next:['Fazer pedido','Reservar mesa']},
+    'Horários':{a:'Ter a sex: 7h às 16h\nSáb e dom: 7h30 às 17h\nSegunda: fechado',next:['Fazer pedido','Reservar mesa']},
+    'Reservar mesa':{a:'Para quantas pessoas e qual dia? Também pode reservar direto pelo formulário do site.',next:['Fazer pedido','Horários']}
+  };
+  var start=['Fazer pedido','Cardápio do dia','Reservar mesa','Horários'];
+  function add(text,who){var d=document.createElement('div');d.className='msg '+who;d.textContent=text;msgs.appendChild(d);msgs.scrollTop=msgs.scrollHeight;}
+  function setQuick(list){quick.innerHTML='';list.forEach(function(t){var b=document.createElement('button');b.type='button';b.textContent=t;b.addEventListener('click',function(){pick(t);});quick.appendChild(b);});}
+  function pick(t){add(t,'me');quick.innerHTML='';var f=flows[t];setTimeout(function(){add(f.a,'bot');setQuick(f.next);},500);}
+  function greet(){var h=new Date().getHours();var s=h<12&&h>=5?'Bom dia':(h<18&&h>=12?'Boa tarde':'Boa noite');add(s+'! Aqui é o atendimento automático do Maré Alta. Como posso ajudar?','bot');setQuick(start);}
+  function open(){if(!chat.classList.contains('open')){chat.classList.add('open');fab.setAttribute('aria-expanded','true');if(!msgs.children.length)greet();}}
+  document.querySelectorAll('[data-open-chat]').forEach(function(b){b.addEventListener('click',open);});
+  document.getElementById('chat-close').addEventListener('click',function(){chat.classList.remove('open');fab.setAttribute('aria-expanded','false');});
+})();
+</script>
+</body>
+</html>

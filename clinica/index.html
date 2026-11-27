@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Demo Clínica Odontológica</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* Layout: faixa demo, cabeçalho fixo, hero em duas colunas, seções em grade, rodapé escuro; chat simulado no canto */
+  --ink:#10283a;
+  --ink-soft:#4a6274;
+  --bg:#f6fafb;
+  --surface:#ffffff;
+  --accent:#0f7b7a;
+  --accent-soft:#dff1f0;
+  --line:#dbe6ea;
+  --wa:#1f9d55;
+  --display:"DM Serif Display", Georgia, "Times New Roman", serif;
+  --body:"Manrope", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  color-scheme: light;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.6}
+a{color:var(--accent)}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+h1,h2,h3{font-family:var(--display);font-weight:400;line-height:1.15;text-wrap:balance;margin:0}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+
+.demo-bar{background:var(--ink);color:#e9f3f5;font-size:14px}
+.demo-bar .wrap{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding-top:10px;padding-bottom:10px}
+.demo-bar a{background:#25d366;color:#0b2a17;text-decoration:none;font-weight:700;padding:6px 14px;border-radius:999px;white-space:nowrap}
+
+header.site{background:var(--surface);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+header.site .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:14px;padding-bottom:14px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:18px;color:var(--ink);text-decoration:none}
+.logo svg{flex:none}
+nav ul{list-style:none;display:flex;gap:22px;margin:0;padding:0;flex-wrap:wrap}
+nav a{color:var(--ink-soft);text-decoration:none;font-weight:500;font-size:15px}
+nav a:hover{color:var(--accent)}
+.btn{display:inline-flex;align-items:center;gap:8px;border:0;cursor:pointer;font:inherit;font-weight:700;border-radius:10px;padding:12px 20px;text-decoration:none}
+.btn-wa{background:var(--wa);color:#fff}
+.btn-ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+
+.hero{padding:56px 0 48px}
+.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
+.eyebrow{display:inline-block;background:var(--accent-soft);color:var(--accent);font-weight:700;font-size:13px;padding:5px 12px;border-radius:999px;margin-bottom:16px}
+.hero h1{font-size:clamp(34px,5vw,52px)}
+.hero p.lead{color:var(--ink-soft);font-size:18px;max-width:52ch;margin:18px 0 26px}
+.hero .ctas{display:flex;gap:12px;flex-wrap:wrap}
+.facts{display:flex;gap:28px;margin-top:30px;flex-wrap:wrap}
+.facts div{font-size:14px;color:var(--ink-soft)}
+.facts strong{display:block;font-size:22px;color:var(--ink);font-variant-numeric:tabular-nums}
+.hero-art{background:linear-gradient(160deg,#d7efee,#eef6f8);border-radius:24px;aspect-ratio:4/4.2;position:relative;overflow:hidden;border:1px solid var(--line)}
+.hero-art svg{position:absolute;inset:0;width:100%;height:100%}
+.hero-card{position:absolute;left:18px;bottom:18px;right:18px;background:var(--surface);border-radius:14px;padding:14px 16px;display:flex;gap:12px;align-items:center;box-shadow:0 10px 30px rgba(16,40,58,.12)}
+.hero-card .dot{width:10px;height:10px;border-radius:50%;background:var(--wa);flex:none}
+.hero-card small{color:var(--ink-soft);display:block}
+
+section{padding:56px 0}
+section.alt{background:var(--surface);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.sec-head{max-width:640px;margin-bottom:30px}
+.sec-head h2{font-size:clamp(28px,3.6vw,38px)}
+.sec-head p{color:var(--ink-soft);margin:10px 0 0}
+.grid{display:grid;gap:18px;grid-template-columns:repeat(3,1fr)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:22px}
+section.alt .card{background:var(--bg)}
+.card h3{font-size:22px;margin:12px 0 6px}
+.card p{color:var(--ink-soft);margin:0;font-size:15px}
+.icon{width:44px;height:44px;border-radius:12px;background:var(--accent-soft);display:grid;place-items:center}
+
+.team .card{display:flex;gap:16px;align-items:center}
+.avatar{width:64px;height:64px;border-radius:50%;flex:none;display:grid;place-items:center;font-family:var(--display);font-size:24px;color:#fff}
+.team .card p{font-size:14px}
+.cro{font-size:13px;color:var(--ink-soft);font-variant-numeric:tabular-nums}
+
+.split{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+td{padding:10px 0;border-bottom:1px solid var(--line)}
+td:last-child{text-align:right;font-variant-numeric:tabular-nums;color:var(--ink-soft)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.chip{background:var(--accent-soft);color:var(--accent);font-weight:600;font-size:14px;padding:6px 12px;border-radius:999px}
+.map{border-radius:16px;overflow:hidden;border:1px solid var(--line);background:#e8f0f2;min-height:240px}
+.map svg{display:block;width:100%;height:100%}
+
+.reviews{border:1.5px dashed var(--line);border-radius:16px;padding:22px;color:var(--ink-soft);text-align:left}
+
+details{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 18px}
+details+details{margin-top:10px}
+summary{cursor:pointer;font-weight:600}
+details p{color:var(--ink-soft);margin:10px 0 0}
+
+footer{background:var(--ink);color:#c9d8df;padding:36px 0;font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+footer strong{color:#fff}
+
+/* Chat simulado */
+.fab{position:fixed;right:18px;bottom:18px;z-index:20;background:var(--wa);color:#fff;border:0;border-radius:999px;padding:14px 18px;font:inherit;font-weight:700;display:flex;gap:8px;align-items:center;cursor:pointer;box-shadow:0 10px 24px rgba(0,0,0,.2)}
+.chat{position:fixed;right:18px;bottom:84px;z-index:20;width:min(360px,calc(100vw - 36px));background:#efeae2;border-radius:16px;overflow:hidden;box-shadow:0 20px 50px rgba(0,0,0,.25);display:none;flex-direction:column;max-height:min(560px,calc(100vh - 120px))}
+.chat.open{display:flex}
+.chat-head{background:#075e54;color:#fff;padding:12px 14px;display:flex;justify-content:space-between;align-items:center}
+.chat-head small{display:block;opacity:.8;font-size:12px}
+.chat-head button{background:none;border:0;color:#fff;font-size:22px;cursor:pointer;line-height:1}
+.msgs{padding:14px;overflow-y:auto;display:flex;flex-direction:column;gap:8px;flex:1}
+.msg{max-width:85%;padding:8px 12px;border-radius:10px;font-size:14px;line-height:1.45;white-space:pre-line}
+.bot{background:#fff;align-self:flex-start;border-top-left-radius:2px}
+.me{background:#d9fdd3;align-self:flex-end;border-top-right-radius:2px}
+.quick{display:flex;flex-wrap:wrap;gap:6px;padding:10px 12px;background:#f7f5f1;border-top:1px solid #e2ddd4}
+.quick button{background:#fff;border:1px solid #cfe6dc;color:#075e54;border-radius:999px;padding:6px 12px;font:inherit;font-size:13px;font-weight:600;cursor:pointer}
+.chat-note{font-size:11px;color:#6b6b6b;text-align:center;padding:6px 10px 10px;background:#f7f5f1}
+
+@media (max-width:860px){
+  .hero .wrap,.split{grid-template-columns:1fr}
+  .grid{grid-template-columns:1fr 1fr}
+  nav{display:none}
+  header.site .btn{display:none}
+}
+@media (max-width:560px){
+  .grid{grid-template-columns:1fr}
+  .hero{padding-top:36px}
+}
+</style>
+</head>
+<body>
+
+<div class="demo-bar">
+  <div class="wrap">
+    <span><strong>Site de demonstração</strong> criado pela UP Contact. A clínica e os profissionais são fictícios.</span>
+    <a href="https://wa.me/5571993583101?text=Ol%C3%A1!%20Vi%20o%20site%20de%20demonstra%C3%A7%C3%A3o%20da%20cl%C3%ADnica%20e%20quero%20um%20site%20assim." target="_blank" rel="noopener">Quero um site assim</a>
+  </div>
+</div>
+
+<header class="site">
+  <div class="wrap">
+    <a class="logo" href="#inicio">
+      <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="10" fill="#0f7b7a"/><path d="M11 10c-2.5 0-4 2-3.6 4.8.4 2.7 1.6 4.3 2.1 7 .4 2.4.9 4.2 2 4.2 1.3 0 1.5-2.6 2.1-4.8.4-1.4 1.2-2 2.4-2s2 .6 2.4 2c.6 2.2.8 4.8 2.1 4.8 1.1 0 1.6-1.8 2-4.2.5-2.7 1.7-4.3 2.1-7C27 12 25.5 10 23 10c-2.2 0-3.5 1.3-6 1.3S13.2 10 11 10z" fill="#fff"/></svg>
+      Clínica Sorriso Pleno
+    </a>
+    <nav aria-label="Seções"><ul>
+      <li><a href="#tratamentos">Tratamentos</a></li>
+      <li><a href="#equipe">Equipe</a></li>
+      <li><a href="#atendimento">Horários e convênios</a></li>
+      <li><a href="#duvidas">Dúvidas</a></li>
+    </ul></nav>
+    <button class="btn btn-wa" type="button" data-open-chat>Agendar pelo WhatsApp</button>
+  </div>
+</header>
+
+<main id="inicio">
+  <section class="hero">
+    <div class="wrap">
+      <div>
+        <span class="eyebrow">Odontologia em Salvador · Pituba</span>
+        <h1>Cuidado com o seu sorriso, do check-up ao implante.</h1>
+        <p class="lead">Avaliação completa, plano de tratamento explicado sem pressa e atendimento para toda a família. Agende pelo WhatsApp e receba a confirmação na hora.</p>
+        <div class="ctas">
+          <button class="btn btn-wa" type="button" data-open-chat>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.8-1.1-4.6-4-4.8-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.2 1.4 2.5 1.6.3.1.5.1.7-.1l.9-1.1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg>
+            Agendar avaliação
+          </button>
+          <a class="btn btn-ghost" href="#tratamentos">Ver tratamentos</a>
+        </div>
+        <div class="facts">
+          <div><strong>Seg a sáb</strong>horário estendido</div>
+          <div><strong>12 convênios</strong>aceitos</div>
+          <div><strong>Pix e cartão</strong>em até 10x</div>
+        </div>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <svg viewBox="0 0 400 420" preserveAspectRatio="xMidYMid slice">
+          <circle cx="300" cy="90" r="120" fill="#bfe3e1"/>
+          <circle cx="80" cy="330" r="140" fill="#e3f2f1"/>
+          <rect x="70" y="80" width="260" height="210" rx="22" fill="#fff"/>
+          <rect x="95" y="105" width="120" height="12" rx="6" fill="#0f7b7a"/>
+          <rect x="95" y="128" width="180" height="10" rx="5" fill="#dbe6ea"/>
+          <rect x="95" y="146" width="150" height="10" rx="5" fill="#dbe6ea"/>
+          <g transform="translate(150 175)">
+            <path d="M20 0C8 0 2 9 4 22c2 12 7 19 9 31 2 11 4 19 9 19 6 0 7-12 10-22 2-6 5-9 10-9s8 3 10 9c3 10 4 22 10 22 5 0 7-8 9-19 2-12 7-19 9-31C82 9 76 0 64 0 54 0 48 6 42 6S30 0 20 0z" fill="#0f7b7a"/>
+          </g>
+        </svg>
+        <div class="hero-card"><span class="dot"></span><div><strong>Próximo horário livre: hoje, 16h30</strong><small>Confirmação automática pelo WhatsApp</small></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="alt" id="tratamentos">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Tratamentos</h2>
+        <p>Cada tratamento começa com uma avaliação e um plano por escrito, com etapas e valores.</p>
+      </div>
+      <div class="grid">
+        <div class="card"><div class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0f7b7a" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></svg></div><h3>Check-up e limpeza</h3><p>Exame clínico, raio-X quando necessário, limpeza e aplicação de flúor.</p></div>
+        <div class="card"><div class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0f7b7a" stroke-width="2" aria-hidden="true"><path d="M12 3v18M5 8h14M7 16h10"/></svg></div><h3>Implantes</h3><p>Planejamento com tomografia e acompanhamento em todas as fases.</p></div>
+        <div class="card"><div class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0f7b7a" stroke-width="2" aria-hidden="true"><rect x="3" y="8" width="18" height="8" rx="4"/></svg></div><h3>Alinhadores e aparelhos</h3><p>Ortodontia com alinhadores transparentes ou aparelho fixo.</p></div>
+        <div class="card"><div class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0f7b7a" stroke-width="2" aria-hidden="true"><path d="M12 3l2.5 5.5L20 9l-4 4 1 6-5-3-5 3 1-6-4-4 5.5-.5z"/></svg></div><h3>Clareamento</h3><p>Clareamento em consultório ou caseiro supervisionado.</p></div>
+        <div class="card"><div class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0f7b7a" stroke-width="2" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M5 21c1-4 4-6 7-6s6 2 7 6"/></svg></div><h3>Odontopediatria</h3><p>Primeira consulta a partir do primeiro dente, com ambiente pensado para crianças.</p></div>
+        <div class="card"><div class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0f7b7a" stroke-width="2" aria-hidden="true"><path d="M4 12h16M12 4v16"/></svg></div><h3>Urgência</h3><p>Dor de dente ou dente quebrado: atendimento no mesmo dia, conforme agenda.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="equipe">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Equipe</h2>
+        <p>Profissionais com registro ativo no Conselho Regional de Odontologia.</p>
+      </div>
+      <div class="grid team">
+        <div class="card"><div class="avatar" style="background:#0f7b7a">M</div><div><strong>Dra. Mariana Costa</strong><p>Implantodontia e prótese</p><span class="cro">CRO-BA 00000 (exemplo)</span></div></div>
+        <div class="card"><div class="avatar" style="background:#2c5d86">R</div><div><strong>Dr. Rafael Souza</strong><p>Ortodontia e alinhadores</p><span class="cro">CRO-BA 00000 (exemplo)</span></div></div>
+        <div class="card"><div class="avatar" style="background:#8a5a8c">J</div><div><strong>Dra. Juliana Alves</strong><p>Odontopediatria</p><span class="cro">CRO-BA 00000 (exemplo)</span></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="alt" id="atendimento">
+    <div class="wrap split">
+      <div>
+        <div class="sec-head"><h2>Horários e convênios</h2></div>
+        <table aria-label="Horários de atendimento">
+          <tr><td>Segunda a sexta</td><td>8h às 20h</td></tr>
+          <tr><td>Sábado</td><td>8h às 13h</td></tr>
+          <tr><td>Domingo e feriados</td><td>Fechado</td></tr>
+        </table>
+        <p style="margin:22px 0 4px;font-weight:600">Convênios aceitos</p>
+        <div class="chips"><span class="chip">Convênio A</span><span class="chip">Convênio B</span><span class="chip">Convênio C</span><span class="chip">Convênio D</span><span class="chip">Particular</span></div>
+      </div>
+      <div>
+        <div class="map" role="img" aria-label="Mapa ilustrativo com a localização da clínica">
+          <svg viewBox="0 0 480 300" preserveAspectRatio="xMidYMid slice">
+            <rect width="480" height="300" fill="#e8f0f2"/>
+            <path d="M0 210 L480 150" stroke="#fff" stroke-width="22"/>
+            <path d="M140 0 L200 300" stroke="#fff" stroke-width="16"/>
+            <path d="M330 0 L360 300" stroke="#fff" stroke-width="12"/>
+            <rect x="30" y="30" width="80" height="60" rx="6" fill="#d6e4e8"/>
+            <rect x="230" y="40" width="80" height="70" rx="6" fill="#d6e4e8"/>
+            <rect x="380" y="200" width="80" height="70" rx="6" fill="#cfe8d6"/>
+            <g transform="translate(250 150)"><path d="M0 -38c-14 0-24 10-24 24 0 18 24 40 24 40s24-22 24-40c0-14-10-24-24-24z" fill="#0f7b7a"/><circle cy="-14" r="8" fill="#fff"/></g>
+          </svg>
+        </div>
+        <p style="margin:12px 0 0">Av. Exemplo, 1000, sala 210 · Pituba, Salvador/BA<br><span style="color:var(--ink-soft)">Estacionamento conveniado no prédio.</span></p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="sec-head"><h2>Avaliações</h2></div>
+      <div class="reviews">Aqui entram as avaliações reais dos pacientes no Google, exibidas automaticamente no site da clínica.</div>
+    </div>
+  </section>
+
+  <section class="alt" id="duvidas">
+    <div class="wrap" style="max-width:780px">
+      <div class="sec-head"><h2>Dúvidas frequentes</h2></div>
+      <details><summary>A primeira avaliação é paga?</summary><p>A avaliação inicial tem valor acessível e é abatida do tratamento, caso o paciente decida seguir com a clínica.</p></details>
+      <details><summary>Atendem pelo convênio?</summary><p>Sim. Confira a lista acima ou pergunte pelo WhatsApp informando o nome do seu plano.</p></details>
+      <details><summary>Como funciona o agendamento?</summary><p>Pelo WhatsApp: o atendimento automático mostra os horários livres e confirma a consulta na hora.</p></details>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div><strong>Clínica Sorriso Pleno</strong> (fictícia)<br>Responsável técnico: Dra. Mariana Costa · CRO-BA 00000 (exemplo)</div>
+    <div>Site de demonstração por <strong>UP Contact</strong><br>WhatsApp +55 (71) 99358-3101</div>
+  </div>
+</footer>
+
+<button class="fab" type="button" data-open-chat aria-controls="chat" aria-expanded="false">
+  <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z"/></svg>
+  Fale conosco
+</button>
+
+<div class="chat" id="chat" role="dialog" aria-label="Simulação do atendimento automático no WhatsApp">
+  <div class="chat-head">
+    <div><strong>Clínica Sorriso Pleno</strong><small>Atendimento automático · online</small></div>
+    <button type="button" id="chat-close" aria-label="Fechar conversa">×</button>
+  </div>
+  <div class="msgs" id="msgs" aria-live="polite"></div>
+  <div class="quick" id="quick"></div>
+  <div class="chat-note">Simulação do agente de IA no WhatsApp, serviço adicional da UP Contact.</div>
+</div>
+
+<script>
+(function(){
+  var chat=document.getElementById('chat'),msgs=document.getElementById('msgs'),quick=document.getElementById('quick'),fab=document.querySelector('.fab');
+  var flows={
+    'Quero agendar':{a:'Ótimo! Temos estes horários livres:\n• Hoje, 16h30\n• Amanhã, 9h00\n• Amanhã, 14h00\nQual prefere?',next:['Hoje, 16h30','Amanhã, 9h00','Amanhã, 14h00']},
+    'Hoje, 16h30':{a:'Consulta confirmada para hoje, às 16h30, com a Dra. Mariana Costa. Enviaremos um lembrete 2 horas antes. Até logo!',next:['Endereço','Convênios']},
+    'Amanhã, 9h00':{a:'Consulta confirmada para amanhã, às 9h00. Enviaremos um lembrete na véspera. Até logo!',next:['Endereço','Convênios']},
+    'Amanhã, 14h00':{a:'Consulta confirmada para amanhã, às 14h00. Enviaremos um lembrete na véspera. Até logo!',next:['Endereço','Convênios']},
+    'Convênios':{a:'Aceitamos 12 convênios e atendimento particular. Me diga o nome do seu plano que eu confirmo a cobertura.',next:['Quero agendar','Valores']},
+    'Valores':{a:'A avaliação tem valor acessível e é abatida do tratamento. Parcelamos em até 10x no cartão ou desconto no Pix.',next:['Quero agendar','Horários']},
+    'Horários':{a:'Seg a sex: 8h às 20h\nSábado: 8h às 13h',next:['Quero agendar','Endereço']},
+    'Endereço':{a:'Av. Exemplo, 1000, sala 210, Pituba, Salvador/BA. Estacionamento conveniado no prédio.',next:['Quero agendar','Horários']}
+  };
+  var start=['Quero agendar','Convênios','Valores','Horários'];
+  function add(text,who){var d=document.createElement('div');d.className='msg '+who;d.textContent=text;msgs.appendChild(d);msgs.scrollTop=msgs.scrollHeight;}
+  function setQuick(list){quick.innerHTML='';list.forEach(function(t){var b=document.createElement('button');b.type='button';b.textContent=t;b.addEventListener('click',function(){pick(t);});quick.appendChild(b);});}
+  function pick(t){add(t,'me');quick.innerHTML='';var f=flows[t];setTimeout(function(){add(f.a,'bot');setQuick(f.next);},500);}
+  function greet(){var h=new Date().getHours();var s=h<12&&h>=5?'Bom dia':(h<18&&h>=12?'Boa tarde':'Boa noite');add(s+'! Sou o atendimento automático da Clínica Sorriso Pleno. Como posso ajudar?','bot');setQuick(start);}
+  function open(){if(!chat.classList.contains('open')){chat.classList.add('open');fab.setAttribute('aria-expanded','true');if(!msgs.children.length)greet();}}
+  document.querySelectorAll('[data-open-chat]').forEach(function(b){b.addEventListener('click',open);});
+  document.getElementById('chat-close').addEventListener('click',function(){chat.classList.remove('open');fab.setAttribute('aria-expanded','false');});
+})();
+</script>
+</body>
+</html>
